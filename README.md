@@ -1,4 +1,5 @@
-1.安裝套件\t 
+1.安裝套件
+
 wget https://github.com/Dao-AILab/flash-attention/releases/download/v2.7.3/flash_attn-2.7.3+cu11torch2.2cxx11abiFALSE-cp311-cp311-linux_x86_64.whl
 conda create -n yolov13 python=3.11
 conda activate yolov13
@@ -22,7 +23,6 @@ python yolo2coco.py --images_dir /home/user/WDC2TB/g11316005/UT_2025_T4/datasets
  開始計算F1-sorce
  cd evaluation_Linux
  python eval_f1.py 
-
 6.
 WBF融合
  python wbf_four_official_json.py --pred1 yolov13_l_best_checkpoint.json --pred2 train13s_CA_MLCA-4_0126_14153.json --pred3 yolov10_x_best_checkpoint.json --pred4 yolor_d6.json --w1 1.1 --w2 1.0 --w3 0.6 --w4 0.4 --iou 0.68 --skip 0.004 --topk 300 --cls_conf "0:0.52,1:0.37,2:0.52,3:0.20,4:0.57" --score_mode avg_absent --out wbf_4model_y13_y10_yolor_iou068.json
